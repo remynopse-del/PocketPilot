@@ -44,7 +44,18 @@ pocketpilot android-help
 python -m unittest discover -s tests -v
 ```
 
-Do not concatenate commands: `pocketpilot doctoramctl help` is interpreted as one invalid PocketPilot command.
+**Important:** do not join unrelated commands. The command `python -m unittest discover -s tests -vpkg update -y` is invalid because `-y` is passed to Python's unittest parser. Run package commands with `pkg` on their own line.
+
+## Diagnose the phone integrations
+
+Run this helper to check for `amctl`, ADB authorization/reverse, and local WebDroid health endpoints:
+
+```bash
+cd ~/PocketPilot
+bash scripts/diagnose-termux.sh
+```
+
+It only reads local status and does not enable permissions, install APKs, or expose a network port.
 
 ## Native Android control: AccessDroid
 
@@ -93,15 +104,17 @@ cd ~/PocketPilot
 bash scripts/connect-webdroid.sh
 ```
 
+The standard WebDroid API in this project listens on port **8765**. If your running compatible service really listens on port **9000**, verify its `/health` endpoint first, then set `WEBDROID_BASE_URL=http://127.0.0.1:9000` in `~/PocketPilot/.env`. Do not assume that a different app/server on port 9000 implements the WebDroid API.
+
 A refused connection means the service is not listening, the ADB reverse is missing, or the connection is not active. It does **not** mean PocketPilot failed to install.
 
-WebDroid's API has no authentication. Keep it on loopback/ADB reverse only. Never expose port 8765 to Wi-Fi, the public internet, or a tunnel.
+WebDroid's API has no authentication. Keep it on loopback/ADB reverse only. Never expose port 8765 or 9000 to Wi-Fi, the public internet, or a tunnel.
 
 ## Configure PocketPilot
 
 The defaults are suitable for the local WebDroid API:
 
-```bash
+```dotenv
 WEBDROID_BASE_URL=http://127.0.0.1:8765
 ACCESSDROID_COMMAND=amctl
 ```
