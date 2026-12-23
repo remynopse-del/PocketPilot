@@ -89,8 +89,8 @@ After installing WebDroid:
 4. Once `adb devices` shows the phone as connected, run:
 
 ```bash
-adb reverse tcp:8765 tcp:8765
-curl http://127.0.0.1:8765/health
+cd ~/PocketPilot
+bash scripts/connect-webdroid.sh
 ```
 
 A refused connection means the service is not listening, the ADB reverse is missing, or the connection is not active. It does **not** mean PocketPilot failed to install.
