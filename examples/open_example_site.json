@@ -1,0 +1,14 @@
+{
+  "name": "Open and inspect a public example page",
+  "steps": [
+    {
+      "action": "browser.navigate",
+      "url": "https://example.com",
+      "risk": "low"
+    },
+    {
+      "action": "browser.snapshot",
+      "risk": "low"
+    }
+  ]
+}
